@@ -69,7 +69,7 @@ async function youtubeTranscript(url, origin) {
     if (!captions.ok) return json({ error: 'YouTube could not return this caption track. Please try another language or video.' }, 502, origin)
     const body = await captions.json()
     const cues = (body.events || []).flatMap(event => {
-      const text = (event.segs || []).map(seg => seg.utf8 || '').join('').replace(/\\n/g, ' ').trim()
+      const text = (event.segs || []).map(seg => seg.utf8 || '').join('').replace(/\n/g, ' ').trim()
       return text ? [{ start: (event.tStartMs || 0) / 1000, duration: (event.dDurationMs || 0) / 1000, text }] : []
     })
     if (!cues.length) return json({ error: 'The selected caption track is empty.' }, 404, origin)
