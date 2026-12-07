@@ -4,7 +4,7 @@ import { X, Folder, FileArchive, Download } from 'lucide-react'
 import { downloadBlob, ErrorBox, Field, FileDrop, fmtBytes, Progress, Row, uniqueNames } from '../components/ui'
 
 interface Entry { path: string; size: number; compressed: number; obj: JSZipType.JSZipObject }
-const MAX_TOTAL = 2 * 1024 * 1024 * 1024
+const MAX_TOTAL = 512 * 1024 * 1024
 
 export default function ZipTool() {
   const [mode, setMode] = useState<'create' | 'extract'>('create')
@@ -30,7 +30,7 @@ export default function ZipTool() {
     setError(null); setProgress(0); setStats(null)
     try {
       if (!files.length) throw new Error('Add at least one file first.')
-      if (files.reduce((n, f) => n + f.size, 0) > MAX_TOTAL) throw new Error('The selected files exceed the 2 GB safety limit. Create smaller archives.')
+      if (files.reduce((n, f) => n + f.size, 0) > MAX_TOTAL) throw new Error('The selected files exceed the 512 MB safety limit. Create smaller archives.')
       const JSZip = (await import('jszip')).default
       const zip = new JSZip()
       const paths = files.map((f) => (f as File & {webkitRelativePath?:string}).webkitRelativePath || f.name)
@@ -45,7 +45,7 @@ export default function ZipTool() {
   const open = async (f: File) => {
     setSource(f); setEntries(null); setSelected([]); setError(null); setStats(null)
     try {
-      if (f.size > MAX_TOTAL) throw new Error('This archive exceeds the 2 GB in-browser safety limit.')
+      if (f.size > MAX_TOTAL) throw new Error('This archive exceeds the 512 MB in-browser safety limit.')
       const JSZip = (await import('jszip')).default
       const zip = await JSZip.loadAsync(f, { checkCRC32: false, createFolders: true })
       const list: Entry[] = []
@@ -56,6 +56,8 @@ export default function ZipTool() {
         }
       })
       if (!list.length) throw new Error('The archive contains no files.')
+      const expandedSize = list.reduce((n, entry) => n + entry.size, 0)
+      if (expandedSize > MAX_TOTAL) throw new Error('The archive expands beyond the 512 MB in-browser safety limit. Use a smaller archive to avoid exhausting browser memory.')
       setEntries(list.sort((a,b)=>a.path.localeCompare(b.path)))
       setSelected(list.map((e)=>e.path))
     } catch (e) { setError((e as Error).message || 'This file could not be opened as a ZIP archive. It may be corrupted or unsupported.') }
