@@ -34,7 +34,7 @@ export default function ZipTool() {
       const JSZip = (await import('jszip')).default
       const zip = new JSZip()
       const paths = files.map((f) => (f as File & {webkitRelativePath?:string}).webkitRelativePath || f.name)
-      const names = paths.map((path) => path.split('/').slice(0,-1).join('/') + (path.includes('/') ? '/' : '') + uniqueNames([path.split('/').pop() || path])[0])
+      const names = uniqueNames(paths)
       files.forEach((f, i) => zip.file(names[i], f))
       const before = files.reduce((n, f) => n + f.size, 0)
       const blob = await zip.generateAsync({ type: 'blob', compression: level ? 'DEFLATE' : 'STORE', compressionOptions: { level: level || 1 }, streamFiles: true }, (m) => setProgress(Math.round(m.percent)))
