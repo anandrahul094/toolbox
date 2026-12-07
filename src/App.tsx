@@ -38,6 +38,8 @@ export default function App() {
         <Route path="/recent" element={<Recent />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/tool/:id" element={<ToolPage />} />
+        <Route path="/tools/youtube-transcript-extractor" element={<Navigate to="/tool/youtube-transcript-extractor" replace />} />
+        <Route path="/tools/zip-unzip" element={<Navigate to="/tool/zip-unzip" replace />} />
         <Route path="/guides" element={wait(<GuidesIndex />)} />
         <Route path="/guides/:slug" element={wait(<GuidePage />)} />
         <Route path="/feedback" element={<Feedback />} />
