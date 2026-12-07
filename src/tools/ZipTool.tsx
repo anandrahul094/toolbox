@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type InputHTMLAttributes } from 'react'
 import type JSZipType from 'jszip'
 import { X, Folder, FileArchive, Download } from 'lucide-react'
 import { downloadBlob, ErrorBox, Field, FileDrop, fmtBytes, Progress, Row, uniqueNames } from '../components/ui'
@@ -34,7 +34,7 @@ export default function ZipTool() {
       const JSZip = (await import('jszip')).default
       const zip = new JSZip()
       const paths = files.map((f) => (f as File & {webkitRelativePath?:string}).webkitRelativePath || f.name)
-      const names = uniqueNames(paths)
+      const names = paths.map((path) => path.split('/').slice(0,-1).join('/') + (path.includes('/') ? '/' : '') + uniqueNames([path.split('/').pop() || path])[0])
       files.forEach((f, i) => zip.file(names[i], f))
       const before = files.reduce((n, f) => n + f.size, 0)
       const blob = await zip.generateAsync({ type: 'blob', compression: level ? 'DEFLATE' : 'STORE', compressionOptions: { level: level || 1 }, streamFiles: true }, (m) => setProgress(Math.round(m.percent)))
@@ -92,7 +92,7 @@ export default function ZipTool() {
     {mode==='create' ? <>
       <FileDrop multiple disabled={progress!==null} onFiles={addFiles} label="Drop files here or click to choose" hint="Multiple files supported. Use Add folder to preserve nested directory structure."/>
       <Row>
-        <label className="btn" style={{position:'relative',overflow:'hidden'}}> <Folder size={15}/> Add folder <input aria-label="Add folder" type="file" multiple {...{webkitdirectory:'',directory:''} as React.InputHTMLAttributes<HTMLInputElement>} onChange={e=>{addFolder(e.target.files);e.target.value=''}} style={{position:'absolute',inset:0,opacity:0,cursor:'pointer'}}/></label>
+        <label className="btn" style={{position:'relative',overflow:'hidden'}}> <Folder size={15}/> Add folder <input aria-label="Add folder" type="file" multiple {...{webkitdirectory:'',directory:''} as InputHTMLAttributes<HTMLInputElement>} onChange={e=>{addFolder(e.target.files);e.target.value=''}} style={{position:'absolute',inset:0,opacity:0,cursor:'pointer'}}/></label>
       </Row>
       {files.length>0 && <>
         <ul style={{margin:0,padding:0,listStyle:'none',display:'grid',gap:6,maxHeight:280,overflow:'auto'}}>
