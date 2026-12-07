@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Captions, Copy, Download, Search, Youtube } from 'lucide-react'
+import { Search, Youtube } from 'lucide-react'
 import { CopyButton, downloadBlob, ErrorBox, Field, Row } from '../components/ui'
 
 interface Cue { start:number; duration:number; text:string }
