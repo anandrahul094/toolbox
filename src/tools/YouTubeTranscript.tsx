@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Search, Youtube } from 'lucide-react'
-import { CopyButton, downloadBlob, ErrorBox, Field, Row } from '../components/ui'
+import { ErrorBox, Field, Row } from '../components/ui'
 
 interface Cue { start:number; duration:number; text:string }
 interface Track { languageCode:string; name:string; baseUrl:string; kind?:string; isTranslatable?:boolean }
@@ -20,23 +20,6 @@ const stamp=(seconds:number, srt=false) => {
   const ms=Math.max(0,Math.floor(seconds*1000)), h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000),mill=ms%1000
   return srt ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')},${String(mill).padStart(3,'0')}` : `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(mill).padStart(3,'0')}`
 }
-function parseJson3(data:unknown):Cue[] {
-  const obj=data as {events?:{tStartMs?:number;dDurationMs?:number;segs?:{utf8?:string}[]}[]}
-  return (obj.events??[]).flatMap(e=>{
-    const text=(e.segs??[]).map(x=>x.utf8??'').join('').replace(/\n/g,' ').trim()
-    return text?[{start:(e.tStartMs??0)/1000,duration:(e.dDurationMs??0)/1000,text}]:[]
-  })
-}
-function parseXml(xml:string):Cue[] {
-  const doc=new DOMParser().parseFromString(xml,'text/xml')
-  if(doc.querySelector('parsererror')) throw new Error('YouTube returned an unreadable caption track.')
-  return [...doc.querySelectorAll('text, p')].map(n=>{
-    const start=Number(n.getAttribute('start')??Number(n.getAttribute('t')??0)/1000)
-    const duration=Number(n.getAttribute('dur')??Number(n.getAttribute('d')??0)/1000)
-    return {start,duration,text:(n.textContent??'').replace(/\s+/g,' ').trim()}
-  }).filter(x=>x.text)
-}
-
 export default function YouTubeTranscript() {
   const [input,setInput]=useState('')
   const [videoId,setVideoId]=useState('')
@@ -50,7 +33,7 @@ export default function YouTubeTranscript() {
   const [error,setError]=useState('')
   const [notice,setNotice]=useState('')
   const [thumbnail,setThumbnail]=useState('')
-  const [provider,setProvider]=useState<'proxy'|'local'>('proxy')
+
 
   const transcript=useMemo(()=>cues.map((c,i)=>`${timestamps?`[${stamp(c.start)}] `:''}${c.text}`).join('\n'),[cues,timestamps])
   const filtered=useMemo(()=>cues.map((cue,index)=>({cue,index})).filter(x=>!query||x.cue.text.toLowerCase().includes(query.toLowerCase())),[cues,query])
@@ -64,17 +47,7 @@ export default function YouTubeTranscript() {
       const oembed=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}&format=json`)
       if(oembed.ok){const data=await oembed.json();setTitle(data.title??'YouTube video')}
       else setTitle('YouTube video')
-      // This public endpoint is a maintained community proxy, not an official YouTube API.
-      // It is optional and may be unavailable or rate-limited; no bypass or fallback scraper is used.
-      const endpoint=`https://yt-api.p.rapidapi.com/transcript?id=${id}`
-      const response=await fetch(endpoint)
-      if(!response.ok) throw new Error(response.status===404?'No captions were found or the video is unavailable.':response.status===429?'The transcript service is rate-limited. Try again later.':'The public caption service is unavailable.')
-      const payload=await response.json()
-      const segments=Array.isArray(payload)?payload:(payload?.transcript??payload?.data??[])
-      const parsed:Cue[]=segments.map((x:{start?:number;offset?:number;duration?:number;text?:string;content?:string})=>({start:Number(x.start??x.offset??0),duration:Number(x.duration??0),text:String(x.text??x.content??'').trim()})).filter(x=>x.text)
-      if(!parsed.length) throw new Error('No captions are available for this video, or the service returned an unsupported response.')
-      setCues(parsed);setTracks([{languageCode:String(payload?.languageCode??payload?.language??'und'),name:String(payload?.language??'Available captions'),baseUrl:''}])
-      setTrackIndex(0);setProvider('proxy')
+      throw new Error('Transcript retrieval is not enabled: a reliable, no-cost public-caption source that is compatible with this static deployment has not been verified. The official YouTube caption download API only permits downloads by users who can edit the video.')
     } catch(e) {
       setError((e as Error).message || 'Could not load captions.')
       setNotice('This tool currently cannot reliably retrieve arbitrary YouTube captions without a supported public caption provider. YouTube’s official caption-download API requires permission to edit the video. No video URL or file is uploaded to The Toolbox.')
