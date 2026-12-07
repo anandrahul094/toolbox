@@ -61,6 +61,7 @@ async function youtubeTranscript(url, origin) {
     const track = (language && tracks.find(t => t.languageCode === language)) || tracks[0]
     if (language && !tracks.some(t => t.languageCode === language)) return json({ error: 'The selected caption language is no longer available.' }, 404, origin)
     const captionUrl = new URL(track.baseUrl)
+    if (captionUrl.hostname !== 'www.youtube.com' && captionUrl.hostname !== 'youtube.com') return json({ error: 'YouTube returned an unsupported caption URL.' }, 502, origin)
     captionUrl.searchParams.set('fmt', 'json3')
     const captions = await fetch(captionUrl.toString(), {
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; TheToolbox/1.0)' },
