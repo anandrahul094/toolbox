@@ -35,7 +35,7 @@ export const TOOL_ICONS: Record<string, LucideIcon> = {
   'text-to-binary': BinaryIcon, 'binary-to-text': BinaryIcon, 'text-to-hex': BinaryIcon, 'hex-to-text': BinaryIcon, rot13: Scroll, 'gzip-decompress': ChefHat, 'md5-generator': Fingerprint, 'sha256-generator': Fingerprint,
   'spin-wheel': FerrisWheel, 'tic-tac-toe': Grid3x3, 'game-2048': Grid2x2, 'snake-game': Worm, 'memory-game': Brain, minesweeper: Bomb,
   'graph-plotter': ChartSpline, 'equation-solver': Variable, 'matrix-calculator': Grid3x3, 'statistics-calculator': ChartBar, 'molar-mass': FlaskConical,
-  'protect-pdf': FileLock2, 'unlock-pdf': LockOpen, 'pdf-to-word': FileType2, 'compress-video': FileVideo, 'youtube-transcript-extractor': CaptionsIcon, 'zip-unzip': FileArchive,
+  'protect-pdf': FileLock2, 'unlock-pdf': LockOpen, 'pdf-to-word': FileType2, 'compress-video': FileVideo, 'youtube-transcript-extractor': CaptionsIcon, 'zip-unzip': FileArchive, 'youtube-transcript-extractor': CaptionsIcon, 'zip-unzip': FileArchive,
   'sign-pdf': FileSignature, 'crop-pdf': Crop, 'video-to-mp3': Music, 'video-to-gif': Film, 'excel-csv': Sheet, 'zip-tool': FileArchive,
   random: Dices, 'typing-test': Keyboard,
 }
