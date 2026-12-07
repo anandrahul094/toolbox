@@ -35,7 +35,7 @@ export default function YouTubeTranscript() {
   const [thumbnail,setThumbnail]=useState('')
 
 
-  const transcript=useMemo(()=>cues.map((c,i)=>`${timestamps?`[${stamp(c.start)}] `:''}${c.text}`).join('\n'),[cues,timestamps])
+  const transcript=useMemo(()=>cues.map((c)=>`${timestamps?`[${stamp(c.start)}] `:''}${c.text}`).join('\n'),[cues,timestamps])
   const filtered=useMemo(()=>cues.map((cue,index)=>({cue,index})).filter(x=>!query||x.cue.text.toLowerCase().includes(query.toLowerCase())),[cues,query])
   const current=tracks[trackIndex]
   const load=async()=>{
