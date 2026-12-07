@@ -68,7 +68,7 @@ export default function ZipTool() {
       const wanted = entries.filter((e)=>selected.includes(e.path))
       if (!wanted.length) throw new Error('Select at least one file to extract.')
       for (const [i,e] of wanted.entries()) {
-        zip.file(e.path, e.obj.async('uint8array'))
+        zip.file(e.path, await e.obj.async('uint8array'))
         setProgress(Math.round((i+1)/wanted.length*75))
       }
       const blob = await zip.generateAsync({type:'blob',compression:'STORE'},m=>setProgress(75+Math.round(m.percent*.25)))
