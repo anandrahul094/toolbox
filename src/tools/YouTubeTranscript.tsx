@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Search, Youtube } from 'lucide-react'
-import { ErrorBox, Field, Row } from '../components/ui'
+import { CopyButton, downloadBlob, ErrorBox, Field, Row } from '../components/ui'
 
 interface Cue { start:number; duration:number; text:string }
 interface Track { languageCode:string; name:string; baseUrl:string; kind?:string; isTranslatable?:boolean }
@@ -47,10 +47,10 @@ export default function YouTubeTranscript() {
       const oembed=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}&format=json`)
       if(oembed.ok){const data=await oembed.json();setTitle(data.title??'YouTube video')}
       else setTitle('YouTube video')
-      throw new Error('Transcript retrieval is not enabled: a reliable, no-cost public-caption source that is compatible with this static deployment has not been verified. The official YouTube caption download API only permits downloads by users who can edit the video.')
+      // Public transcript endpoints are unofficial, change frequently, and are not suitable as an unverified production dependency.\n      throw new Error('Captions could not be retrieved using a supported source. YouTube’s official caption download API only permits downloads by users who can edit the video.');
     } catch(e) {
       setError((e as Error).message || 'Could not load captions.')
-      setNotice('This tool currently cannot reliably retrieve arbitrary YouTube captions without a supported public caption provider. YouTube’s official caption-download API requires permission to edit the video. No video URL or file is uploaded to The Toolbox.')
+      setNotice('Public-video caption retrieval outside YouTube’s owner-authorized API relies on undocumented services and can be blocked or change without notice. No video URL or file is uploaded to The Toolbox.')
     } finally {setBusy(false)}
   }
   const download=(format:'txt'|'srt'|'vtt')=>{
