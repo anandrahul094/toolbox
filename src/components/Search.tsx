@@ -8,7 +8,7 @@ import { ToolIcon } from './ToolItems'
 import { tr } from '../i18n'
 import { catLabel } from '../i18n/localize'
 
-export const SUGGESTIONS = ['make a photo smaller', 'merge pdf', 'format json', 'gst', 'remove duplicate lines', 'qr code for wifi', 'salary in hand']
+export const SUGGESTIONS = ['compress an image', 'merge PDF files', 'format JSON', 'convert units', 'remove duplicate lines', 'create a QR code', 'convert video to MP3']
 
 type Item = { kind: 'tool'; tool: Tool } | { kind: 'query'; q: string } | { kind: 'all'; q: string }
 
