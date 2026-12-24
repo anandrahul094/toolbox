@@ -34,7 +34,7 @@ export default function Home() {
   const pockets = useStore((s) => s.pockets)
   const keepHistory = useStore((s) => s.settings.keepHistory)
   const [creating, setCreating] = useState(false)
-  useEffect(() => setMeta(tr("The Toolbox — everyday online tools in one place"), tr("Resize images, merge PDFs, format JSON, calculate GST and more. Free, no sign-up, and your files stay in your browser.")), [])
+  useEffect(() => setMeta(tr("Free Online Tools for Images, PDF, Text & More — The Toolbox"), tr("Use free online tools to compress images, merge PDFs, format JSON, convert units and more. No sign-up required. Your files stay on your device with browser-based processing.")), [])
 
   return (
     <>
