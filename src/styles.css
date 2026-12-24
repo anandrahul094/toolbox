@@ -1698,3 +1698,57 @@ body,
 .footer { color: #62655e; border-color: #dad6cb; }
 .footer a { color: #314535; }
 .crumbs { color: #62655e; }
+
+
+/* ── Product UX refinement: clearer hierarchy, touch targets and focus ── */
+:root {
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --shadow: 0 1px 2px rgb(25 35 27 / .05), 0 5px 18px rgb(25 35 27 / .045);
+  --shadow-lg: 0 16px 44px rgb(20 30 22 / .16);
+}
+body { line-height: 1.6; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, .btn, .icon-only, .nav-item, .bottom-nav a, .bottom-nav button { touch-action: manipulation; }
+.btn { min-height: 42px; padding-inline: 14px; border-radius: 9px; font-weight: 600; }
+.icon-only { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; }
+.icon-only.sm { min-width: 36px; min-height: 36px; }
+.nav-item { min-height: 42px; border-radius: 9px; }
+.search-input { min-height: 46px; border-radius: 11px; }
+.search.big .search-input { min-height: 58px; }
+.search-pop { border-radius: 14px; padding: 8px; }
+.result { min-height: 54px; padding: 10px; border-radius: 9px; }
+.result .r-desc { line-height: 1.4; }
+.tile { min-height: 112px; padding: 16px 48px 16px 14px; border-radius: 13px; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tile .t-name { font-size: 14.5px; }
+.tile .t-desc { font-size: 13px; line-height: 1.5; }
+.cat { min-height: 86px; padding: 16px; }
+.cat, .guide-card, .bench-item, .pocket { transition: background .16s ease, border-color .16s ease, box-shadow .16s ease; }
+input, textarea, select { min-height: 44px; border-radius: 9px; }
+textarea { min-height: 180px; }
+.page { gap: 32px; }
+.section { gap: 14px; }
+.section-head { align-items: center; }
+.page-head p { line-height: 1.55; }
+:focus-visible { outline-width: 3px; outline-offset: 3px; }
+@media (hover: none) {
+  .tile:hover { transform: none; box-shadow: none; }
+}
+@media (max-width: 720px) {
+  .page { padding: 16px 14px calc(104px + env(safe-area-inset-bottom)); gap: 26px; }
+  .tiles { grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 9px; }
+  .tile { min-height: 96px; padding: 14px 48px 14px 12px; }
+  .toolbar { gap: 8px; }
+  .toolbar .grow { flex-basis: 100%; min-width: 100%; max-width: none !important; }
+  .filter-chips { gap: 8px; }
+  .chip { min-height: 36px; }
+  .bottom-nav a, .bottom-nav button { min-height: 54px; padding-block: 7px; }
+  .topbar { gap: 8px; }
+  .topbar .mobile-brand .brand { padding-right: 2px; }
+  .topbar .brand-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .cat, .guide-card, .bench-item, .pocket { transition: none !important; }
+}
