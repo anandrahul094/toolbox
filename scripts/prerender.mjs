@@ -68,10 +68,10 @@ const T = {
     exploreTitle: (n) => `All ${n} free online tools — ${SITE_NAME}`,
     exploreDesc: (n) => `Browse ${n} free online tools by category: images, PDF, video, text, developer, SEO, design, QR codes, math and science, finance, everyday calculators and games.`,
     catTitle: (c) => `Free online ${c} tools — ${SITE_NAME}`,
-    catDesc: (b, n, c) => `${b}. ${n} free ${c.toLowerCase()} tools that run in your browser — no sign-up, no uploads.`,
+    catDesc: (b, n, c) => `${b}. Explore ${n} free ${c.toLowerCase()} tools with processing details shown on each tool page.`,
     toolTitle: (n) => `${n} — free online tool · ${SITE_NAME}`,
     toolDesc: (d) => `${d} Free and no sign-up. Processing and any online connections are explained on each tool page.`,
-    faq: [['Do I need an account?', 'No. Every tool is free to use without signing up.'], ['Is my data uploaded?', 'No. This tool runs in your browser, so the text and files you use stay on your device.']],
+    faq: [['Do I need an account?', 'No. The tools are free to use without signing up.'], ['Does this tool send data to an online service?', 'Most tools process data in your browser. Some features connect to online services; check this tool’s description and notices before using it.']],
     feedback: [`Feedback and tool requests — ${SITE_NAME}`, `Send feedback, request a new tool or report a problem with ${SITE_NAME}.`, 'Feedback', 'Tell us what you like, request a tool you need, or report a problem.'],
   },
 }
