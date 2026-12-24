@@ -9,7 +9,7 @@ This document defines the acceptance criteria for improving the complete product
 3. Every interactive control has a clear label, visible state, keyboard support where appropriate, and a sufficiently large touch target.
 4. Every tool follows a predictable workflow: input → options → processing → result → next action.
 5. Errors explain what happened and what the user can do next. A failed operation must never look successful.
-6. Preserve privacy claims only where the individual tool's actual processing path supports them.
+6. Explain clearly, on each tool, whether processing is local or uses a remote service. Never imply that all files stay on-device unless that is true for every relevant path.
 7. Mobile is a first-class experience, not a compressed desktop layout.
 
 ## Experience-wide acceptance criteria
@@ -41,7 +41,7 @@ This document defines the acceptance criteria for improving the complete product
 - Use consistent spacing, typography, colour tokens, radii, borders and elevation.
 - Keep body text readable and secondary text distinguishable in both themes.
 - Maintain visible focus indicators and adequate contrast.
-- Touch controls should generally be at least 44 CSS pixels high/wide where practical.
+- Touch controls should generally be at least 44 CSS pixels high/wide where practical; compact controls must have a documented reason and remain easy to operate.
 - Hover effects must not be required to understand or operate an interface.
 - Respect reduced-motion preferences.
 - Avoid layout shifts when content, errors, results or banners appear.
@@ -91,7 +91,7 @@ A change is ready for release only when:
 - Critical user journeys work on mobile and desktop.
 - Keyboard and focus behaviour are checked for changed interactive components.
 - Existing tools and routes remain available.
-- Privacy and security claims match actual implementation.
+- Privacy and security claims match actual implementation, including API calls, proxies, analytics and third-party services.
 - Changes have been reviewed before production deployment.
 
 ## Known limitation
