@@ -1712,7 +1712,7 @@ body { line-height: 1.6; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 button, .btn, .icon-only, .nav-item, .bottom-nav a, .bottom-nav button { touch-action: manipulation; }
 .btn { min-height: 44px; padding-inline: 14px; border-radius: 9px; font-weight: 600; }
-.icon-only { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; }
+.icon-only { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; }
 .icon-only.sm { min-width: 36px; min-height: 36px; }
 .nav-item { min-height: 42px; border-radius: 9px; }
 .search-input { min-height: 46px; border-radius: 11px; }
