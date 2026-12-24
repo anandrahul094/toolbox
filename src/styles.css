@@ -1577,7 +1577,7 @@ body,
 @media (pointer: coarse) {
   .page .icon-only,
   .page .t-actions .icon-only,
-  .topbar .icon-only { min-width: 40px; min-height: 40px; }
+  .topbar .icon-only { min-width: 44px; min-height: 44px; }
   .page .faq summary,
   .page details > summary { min-height: 42px; align-content: center; }
   .page .btn,
@@ -1711,7 +1711,7 @@ body,
 body { line-height: 1.6; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 button, .btn, .icon-only, .nav-item, .bottom-nav a, .bottom-nav button { touch-action: manipulation; }
-.btn { min-height: 42px; padding-inline: 14px; border-radius: 9px; font-weight: 600; }
+.btn { min-height: 44px; padding-inline: 14px; border-radius: 9px; font-weight: 600; }
 .icon-only { min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; }
 .icon-only.sm { min-width: 36px; min-height: 36px; }
 .nav-item { min-height: 42px; border-radius: 9px; }
@@ -1726,7 +1726,7 @@ button, .btn, .icon-only, .nav-item, .bottom-nav a, .bottom-nav button { touch-a
 .tile .t-desc { font-size: 13px; line-height: 1.5; }
 .cat { min-height: 86px; padding: 16px; }
 .cat, .guide-card, .bench-item, .pocket { transition: background .16s ease, border-color .16s ease, box-shadow .16s ease; }
-input, textarea, select { min-height: 44px; border-radius: 9px; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { min-height: 44px; border-radius: 9px; }
 textarea { min-height: 180px; }
 .page { gap: 32px; }
 .section { gap: 14px; }
