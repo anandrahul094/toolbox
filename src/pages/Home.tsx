@@ -34,7 +34,7 @@ export default function Home() {
   const pockets = useStore((s) => s.pockets)
   const keepHistory = useStore((s) => s.settings.keepHistory)
   const [creating, setCreating] = useState(false)
-  useEffect(() => setMeta(tr("Free Online Tools for Images, PDF, Text & More — The Toolbox"), tr("Use free online tools to compress images, merge PDFs, format JSON, convert units and more. No sign-up required. Your files stay on your device with browser-based processing.")), [])
+  useEffect(() => setMeta(tr("The Toolbox — free online tools for images, PDF, text and more"), tr("{n} free online tools in one place: resize images, merge PDFs, format JSON, calculate interest and EMI, make QR codes and more. No sign-up, and your files never leave your browser.", { n: tools.length })), [])
 
   return (
     <>
