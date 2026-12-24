@@ -34,7 +34,7 @@ export default function Home() {
   const pockets = useStore((s) => s.pockets)
   const keepHistory = useStore((s) => s.settings.keepHistory)
   const [creating, setCreating] = useState(false)
-  useEffect(() => setMeta(tr("The Toolbox — everyday online tools in one place"), tr("Resize images, merge PDFs, format JSON, calculate GST and more. Free, no sign-up, and your files stay in your browser.")), [])
+  useEffect(() => setMeta(tr("The Toolbox — free online tools for images, PDF, text and more"), tr("{n} free online tools in one place: resize images, merge PDFs, format JSON, calculate interest and EMI, make QR codes and more. No sign-up. Most tools run in your browser; connected features explain when they use online services.", { n: tools.length })), [])
 
   return (
     <>
@@ -54,7 +54,7 @@ export default function Home() {
             <strong>{tr("One place. Many possibilities.")}</strong><span className="muted">{tr("Find the right tool and get straight to work.")}</span>
           </div>
           <div className="hero-float hero-float-top"><span className="hero-float-icon"><Star size={15} fill="currentColor" /></span><span><b>{tr("Your favourites")}</b><small>{tr("Always close at hand")}</small></span></div>
-          <div className="hero-float hero-float-bottom"><span className="hero-float-icon"><span>✓</span></span><span><b>{tr("Private by design")}</b><small>{tr("Processing stays in your browser")}</small></span></div>
+          <div className="hero-float hero-float-bottom"><span className="hero-float-icon"><span>✓</span></span><span><b>{tr("Browser-first processing")}</b><small>{tr("Online connections are disclosed by each tool")}</small></span></div>
         </div>
       </section>
 

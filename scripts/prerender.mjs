@@ -64,14 +64,14 @@ const T = {
     home: 'Home', all: 'All tools', explore: 'Explore all tools', howTo: 'How to use', questions: 'Questions', related: 'Related tools',
     toolsOf: (c) => `${c} tools`, h1: 'Everything in its place.',
     homeTitle: `${SITE_NAME} — free online tools for images, PDF, text and more`,
-    homeDesc: (n) => `${n} free online tools in one place: resize images, merge PDFs, format JSON, calculate interest and EMI, make QR codes and more. No sign-up, and your files never leave your browser.`,
+    homeDesc: (n) => `${n} free online tools in one place: resize images, merge PDFs, format JSON, calculate interest and EMI, make QR codes and more. No sign-up. Most tools run in your browser; some features connect to online services.`,
     exploreTitle: (n) => `All ${n} free online tools — ${SITE_NAME}`,
     exploreDesc: (n) => `Browse ${n} free online tools by category: images, PDF, video, text, developer, SEO, design, QR codes, math and science, finance, everyday calculators and games.`,
     catTitle: (c) => `Free online ${c} tools — ${SITE_NAME}`,
-    catDesc: (b, n, c) => `${b}. ${n} free ${c.toLowerCase()} tools that run in your browser — no sign-up, no uploads.`,
+    catDesc: (b, n, c) => `${b}. Explore ${n} free ${c.toLowerCase()} tools with processing details shown on each tool page.`,
     toolTitle: (n) => `${n} — free online tool · ${SITE_NAME}`,
-    toolDesc: (d) => `${d} Free, no sign-up, and it runs in your browser — your files are never uploaded.`,
-    faq: [['Do I need an account?', 'No. Every tool is free to use without signing up.'], ['Is my data uploaded?', 'No. This tool runs in your browser, so the text and files you use stay on your device.']],
+    toolDesc: (d) => `${d} Free and no sign-up. Processing and any online connections are explained on each tool page.`,
+    faq: [['Do I need an account?', 'No. The tools are free to use without signing up.'], ['Does this tool send data to an online service?', 'Most tools process data in your browser. Some features connect to online services; check this tool’s description and notices before using it.']],
     feedback: [`Feedback and tool requests — ${SITE_NAME}`, `Send feedback, request a new tool or report a problem with ${SITE_NAME}.`, 'Feedback', 'Tell us what you like, request a tool you need, or report a problem.'],
   },
 }
@@ -126,7 +126,7 @@ let homeDesc = ''
   const simple = (route, title, description, h1, text, opts = {}) => add({ route, title, description, body: `${nav}<main><h1>${esc(h1)}</h1><p>${esc(text)}</p></main>`, changefreq: 'yearly', priority: '0.4', ...opts })
   simple('/feedback', ...L.feedback)
   // Legal and account pages are excluded from search indexing where appropriate.
-  simple('/privacy', `Privacy policy — ${SITE_NAME}`, `How ${SITE_NAME} handles your data: tools run in your browser and your files are never uploaded.`, 'Privacy policy', 'Tools run in your browser; your files and text are never uploaded.')
+  simple('/privacy', `Privacy policy — ${SITE_NAME}`, `How ${SITE_NAME} handles your data, including browser processing and online service connections.`, 'Privacy policy', 'Most tools process data in your browser. Some features connect to online services, as explained on the relevant tool pages.')
   simple('/terms', `Terms of use — ${SITE_NAME}`, `The terms for using ${SITE_NAME}'s free online tools.`, 'Terms of use', 'The terms for using these free online tools.')
   for (const [route, label] of [['/login', 'Log in'], ['/join', 'Join'], ['/forgot-password', 'Forgot password'], ['/reset-password', 'Reset password'], ['/favourites', 'Pinned tools'], ['/pockets', 'My pockets'], ['/recent', 'Recently used'], ['/settings', 'Settings']]) {
     simple(route, `${label} — ${SITE_NAME}`, `${label} on ${SITE_NAME}.`, label, '', { noindex: true })
