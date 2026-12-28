@@ -23,7 +23,9 @@ export default function LineTools() {
         {OPS.map(([name, fn]) => <button key={name} className="btn" onClick={() => setText(fn(text.split('\n')).join('\n'))}>{name}</button>)}
         <CopyButton value={text} />
       </Row>
-      <CodeEditor value={text} onChange={setText} language="text" minHeight={300} ariaLabel="Input text" />
+      <div className="line-tools-editor">
+        <CodeEditor value={text} onChange={setText} language="text" minHeight={260} height="min(58vh, 560px)" ariaLabel="Input text" />
+      </div>
       <div className="muted">{lines.length} lines · {new Set(lines).size} unique</div>
     </>
   )
